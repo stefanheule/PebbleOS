@@ -114,7 +114,7 @@ there.
     Graphite is in front with a phone connection, else 3 s after the phone
     is next told Graphite runs (on launch or when the phone connects).
   - Between the settings and the apps, one `fw/version` record valued with
-    the running firmware's ASCII version tag (`v4.47.2-stefan.2`). The
+    the running firmware's ASCII version tag (`v4.48.0-stefan.1`). The
     first dump after every boot goes out unasked (same rule as an app
     change), so the phone learns within seconds of reconnecting that a
     firmware install finished: the pebble server turns it into Orbit's
@@ -129,6 +129,9 @@ there.
 is in `~/.config/core-keychain` there. Read `SDK_VERSION` after updating and
 install that SDK version if needed (bump `vega_agent_pebbleos_sdk_version` in
 that role too); the build picks the newest installed SDK that satisfies it.
+Since v4.48.0 that is 0.1.18 or later, whose GCC is a crosstool-NG build named
+`arm-pebbleos-eabi` instead of Arm's `arm-none-eabi`. Rust (`rust-toolchain.toml`)
+is only for Rust apps; the firmware does not need it.
 After a rebase, `pip install -r requirements.txt` in `.venv` and check
 `requirements-brew.txt` on the Mac: new releases add host tools. Run heavy builds/tests with
 `nova-agent-work` and keep their output under its scratch workspace.
