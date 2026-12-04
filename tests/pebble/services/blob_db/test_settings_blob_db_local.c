@@ -4,8 +4,8 @@
 #include <string.h>
 
 #include <pbl/fs/fs.h>
-#include <pbl/services/blob_db/settings_blob_db.h>
-#include <pbl/services/notifications/alerts_preferences_private.h>
+#include <pebble/services/blob_db/settings_blob_db.h>
+#include <pebble/services/notifications/alerts_preferences_private.h>
 #include <pbl/util/list.h>
 #include <pbl/util/size.h>
 
@@ -41,7 +41,7 @@ int alerts_preferences_get_current(const char *key, void *value_out, size_t max_
   if (strcmp(key, "dndAutoDismiss") != 0) {
     return 0;
   }
-  memcpy(value_out, &s_dnd_auto_dismiss, MIN(max_len, sizeof(s_dnd_auto_dismiss)));
+  memcpy(value_out, &s_dnd_auto_dismiss, PBL_MIN(max_len, sizeof(s_dnd_auto_dismiss)));
   return sizeof(s_dnd_auto_dismiss);
 }
 
@@ -141,7 +141,7 @@ void test_settings_blob_db_local__set_shell_pref(void) {
   cl_assert_equal_b(shell_prefs_get_clock_24h_style(), true);
   cl_assert_equal_b(prv_is_dirty("clock24h"), true);
   uint8_t stored = 0;
-  cl_assert_equal_i(settings_blob_db_read((const uint8_t *)"clock24h", 8, &stored, 1), S_SUCCESS);
+  cl_assert_equal_i(settings_blob_db_read((const uint8_t *)"clock24h", 8, &stored, 1), 0);
   cl_assert_equal_i(stored, 1);
   cl_assert_equal_b(prv_set("clock24h", &on, 1), false);
 
@@ -175,6 +175,6 @@ void test_settings_blob_db_local__set_notif_pref(void) {
 
 void test_settings_blob_db_local__phone_insert_stays_synced(void) {
   const uint8_t on = 1;
-  cl_assert_equal_i(settings_blob_db_insert((const uint8_t *)"lightMotion", 11, &on, 1), S_SUCCESS);
+  cl_assert_equal_i(settings_blob_db_insert((const uint8_t *)"lightMotion", 11, &on, 1), 0);
   cl_assert_equal_b(prv_is_dirty("lightMotion"), false);
 }

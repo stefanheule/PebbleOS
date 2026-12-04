@@ -11,9 +11,9 @@
 #include <pbl/logging/logging.h>
 #include <pbl/pp/protocol.h>
 #include <pbl/pp/send.h>
-#include <pbl/services/app_session.h>
-#include <pbl/services/blob_db/app_db.h>
-#include <pbl/services/blob_db/settings_blob_db.h>
+#include <pebble/services/app_session.h>
+#include <pebble/services/blob_db/app_db.h>
+#include <pebble/services/blob_db/settings_blob_db.h>
 #include <pbl/util/math.h>
 #include <pbl/util/uuid.h>
 
@@ -286,7 +286,7 @@ static AppList prv_get_apps(void) {
   list.count = 0;
   if (list.apps) {
     app_db_enumerate_entries(prv_collect_app, &list);
-    list.count = MIN(list.count, list.max);
+    list.count = PBL_MIN(list.count, list.max);
     list.ok = true;
   }
   return list;

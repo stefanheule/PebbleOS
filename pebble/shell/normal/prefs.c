@@ -1402,10 +1402,10 @@ bool prefs_private_write_backing(const uint8_t *key, size_t key_len, const void 
 
 // ------------------------------------------------------------------------------------
 int prefs_private_get_current(const char *key, void *value_out, size_t max_len) {
-  for (size_t i = 0; i < ARRAY_LENGTH(s_prefs_table); i++) {
+  for (size_t i = 0; i < PBL_ARRAY_SIZE(s_prefs_table); i++) {
     const PrefsTableEntry *entry = &s_prefs_table[i];
     if (strcmp(key, entry->key) == 0) {
-      memcpy(value_out, entry->value, MIN(max_len, entry->value_len));
+      memcpy(value_out, entry->value, PBL_MIN(max_len, entry->value_len));
       return entry->value_len;
     }
   }

@@ -5,8 +5,8 @@
 
 #include <pbl/kernel/work.h>
 #include <pbl/pp/protocol.h>
-#include <pbl/services/blob_db/app_db.h>
-#include <pbl/services/blob_db/settings_blob_db.h>
+#include <pebble/services/blob_db/app_db.h>
+#include <pebble/services/blob_db/settings_blob_db.h>
 #include <pbl/util/size.h>
 #include <pbl/util/uuid.h>
 
@@ -120,7 +120,7 @@ static const struct {
 
 //! A setting's value: its index in every byte, so a record shows whose value it carries.
 static int prv_index_of(const uint8_t *name, size_t name_len) {
-  for (size_t i = 0; i < ARRAY_LENGTH(s_synced); i++) {
+  for (size_t i = 0; i < PBL_ARRAY_SIZE(s_synced); i++) {
     if (strlen(s_synced[i].name) == name_len && memcmp(s_synced[i].name, name, name_len) == 0) {
       return i;
     }
@@ -129,11 +129,11 @@ static int prv_index_of(const uint8_t *name, size_t name_len) {
 }
 
 size_t settings_blob_db_num_synced(void) {
-  return ARRAY_LENGTH(s_synced);
+  return PBL_ARRAY_SIZE(s_synced);
 }
 
 const char *settings_blob_db_synced_name(size_t index) {
-  return (index < ARRAY_LENGTH(s_synced)) ? s_synced[index].name : nullptr;
+  return (index < PBL_ARRAY_SIZE(s_synced)) ? s_synced[index].name : nullptr;
 }
 
 int settings_blob_db_get_current(const uint8_t *name, size_t name_len, void *val_out,
@@ -142,7 +142,7 @@ int settings_blob_db_get_current(const uint8_t *name, size_t name_len, void *val
   if (i < 0) {
     return 0;
   }
-  memset(val_out, i, MIN((size_t)s_synced[i].size, val_max));
+  memset(val_out, i, PBL_MIN((size_t)s_synced[i].size, val_max));
   return s_synced[i].size;
 }
 
@@ -266,7 +266,7 @@ static int prv_num_apps(void) {
 
 static int prv_num_records(void) {
   // The settings, the firmware's version, then the apps:
-  return ARRAY_LENGTH(s_synced) - 2 + 1 + prv_num_apps();
+  return PBL_ARRAY_SIZE(s_synced) - 2 + 1 + prv_num_apps();
 }
 
 // Helpers
@@ -333,7 +333,7 @@ static int prv_check_dump(int first, int last, int32_t *dump_id_out) {
         static const char expected[] = "\x0a" "fw/version" FIRMWARE_TAG;
         cl_assert_equal_i(t->key, APP_MESSAGE_KEY_SETTINGS_DUMP_FIRST + records);
         cl_assert_equal_i(t->type, TUPLE_BYTE_ARRAY);
-        cl_assert_equal_i(records, ARRAY_LENGTH(s_synced) - 2);
+        cl_assert_equal_i(records, PBL_ARRAY_SIZE(s_synced) - 2);
         cl_assert_equal_i(t->length, sizeof(expected) - 1);
         cl_assert(memcmp(t->value->data, expected, sizeof(expected) - 1) == 0);
         records++;
@@ -343,7 +343,7 @@ static int prv_check_dump(int first, int last, int32_t *dump_id_out) {
         cl_assert_equal_i(t->key, APP_MESSAGE_KEY_SETTINGS_DUMP_FIRST + records);
         cl_assert_equal_i(t->type, TUPLE_BYTE_ARRAY);
         cl_assert_equal_i(firmware, 1);
-        cl_assert_equal_i(records - apps, ARRAY_LENGTH(s_synced) - 2 + 1);
+        cl_assert_equal_i(records - apps, PBL_ARRAY_SIZE(s_synced) - 2 + 1);
         const AppDBEntry *entry = &s_app_db[2 + apps];
         const PhonePrefsApp app = {
           .uuid = entry->uuid,
@@ -418,7 +418,7 @@ void test_phone_prefs__dump(void) {
   cl_assert(s_sent_count > 1);
   int32_t dump_id;
   cl_assert_equal_i(prv_check_dump(0, s_sent_count - 1, &dump_id), prv_num_records());
-  printf("Dump of %d records: %d messages of", (int)ARRAY_LENGTH(s_synced) - 2, s_sent_count);
+  printf("Dump of %d records: %d messages of", (int)PBL_ARRAY_SIZE(s_synced) - 2, s_sent_count);
   for (int m = 0; m < s_sent_count; m++) {
     printf(" %d", (int)s_sent_length[m]);
   }
@@ -476,7 +476,7 @@ void test_phone_prefs__handle_message(void) {
   };
 
   // Nothing changed and no request: no dump.
-  prv_handle(tuplets, ARRAY_LENGTH(tuplets));
+  prv_handle(tuplets, PBL_ARRAY_SIZE(tuplets));
   cl_assert_equal_i(s_quick_launch_calls, 1);
   cl_assert_equal_i(s_quick_launch_slot, QuickLaunchSlotBack);
   cl_assert_equal_i(s_set_local_calls, 2);
@@ -485,7 +485,7 @@ void test_phone_prefs__handle_message(void) {
 
   // A change sends one dump:
   s_set_local_result = true;
-  prv_handle(tuplets, ARRAY_LENGTH(tuplets));
+  prv_handle(tuplets, PBL_ARRAY_SIZE(tuplets));
   cl_assert(s_sent_count > 1);
   cl_assert_equal_i(prv_check_dump(0, s_sent_count - 1, nullptr), prv_num_records());
   s_set_local_result = false;
