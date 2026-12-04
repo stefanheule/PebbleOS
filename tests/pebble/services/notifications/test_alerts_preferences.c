@@ -5,6 +5,7 @@
 
 #include <pbl/fs/fs.h>
 #include <pbl/settings/settings.h>
+#include <pbl/util/size.h>
 #include <pbl/util/units.h>
 
 #include <clar.h>
@@ -111,4 +112,32 @@ void test_alerts_preferences__window_timeout_keeps_valid_values(void) {
   alerts_preferences_init();
   cl_assert(alerts_preferences_get_notification_window_timeout_ms() ==
             NOTIF_WINDOW_TIMEOUT_INFINITE);
+}
+
+// The phone reads these through settings_blob_db_get_current (Stefan's fork): every synced
+// notification pref needs an entry, or it is left out of the dump and the phone cannot set it.
+void test_alerts_preferences__get_current_covers_synced_prefs(void) {
+  alerts_preferences_init();
+
+  const char *keys[] = {
+    "vibeScoreHourly", "vibeScoreOnDisconnect", "notifGroupingRange", "notifStatusBarStyle",
+    "speakerMuted",    "speakerVolume",         "dndMuteSpeaker",
+  };
+  uint8_t value[16];
+  for (size_t i = 0; i < PBL_ARRAY_SIZE(keys); i++) {
+    const int size = alerts_preferences_get_current(keys[i], value, sizeof(value));
+    cl_assert_(size > 0, keys[i]);
+  }
+
+  alerts_preferences_set_speaker_volume(42);
+  uint8_t volume = 0;
+  cl_assert_equal_i(alerts_preferences_get_current("speakerVolume", &volume, sizeof(volume)),
+                    sizeof(volume));
+  cl_assert_equal_i(volume, 42);
+
+  alerts_preferences_set_speaker_muted(true);
+  bool muted = false;
+  cl_assert_equal_i(alerts_preferences_get_current("speakerMuted", &muted, sizeof(muted)),
+                    sizeof(muted));
+  cl_assert(muted);
 }

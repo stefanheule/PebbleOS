@@ -958,6 +958,8 @@ int alerts_preferences_get_current(const char *key, void *value_out, size_t max_
     PREF(PREF_KEY_VIBE_SCORE_NOTIFICATIONS, s_vibe_score_notifications),
     PREF(PREF_KEY_VIBE_SCORE_INCOMING_CALLS, s_vibe_score_incoming_calls),
     PREF(PREF_KEY_VIBE_SCORE_ALARMS, s_vibe_score_alarms),
+    PREF(PREF_KEY_VIBE_SCORE_HOURLY, s_vibe_score_hourly),
+    PREF(PREF_KEY_VIBE_SCORE_ON_DISCONNECT, s_vibe_score_on_disconnect),
     PREF(PREF_KEY_DND_MANUALLY_ENABLED, s_do_not_disturb_manually_enabled),
     PREF(PREF_KEY_DND_SMART_ENABLED, s_do_not_disturb_smart_dnd_enabled),
     PREF(s_dnd_schedule_keys[WeekdaySchedule].schedule_pref_key,
@@ -975,10 +977,15 @@ int alerts_preferences_get_current(const char *key, void *value_out, size_t max_
     PREF(PREF_KEY_NOTIF_BACKLIGHT, s_notification_backlight),
     PREF(PREF_KEY_NOTIF_RESPECT_PHONE_SILENCE, s_notification_respect_phone_silence),
     PREF(PREF_KEY_NOTIF_DISMISSAL_SYNC, s_notification_dismissal_sync),
+    PREF(PREF_KEY_NOTIF_GROUPING_RANGE, s_notification_grouping_range),
+    PREF(PREF_KEY_NOTIF_STATUS_BAR_STYLE, s_notification_status_bar_style),
+    PREF(PREF_KEY_SPEAKER_MUTED, s_speaker_muted),
+    PREF(PREF_KEY_SPEAKER_VOLUME, s_speaker_volume),
     PREF(PREF_KEY_DND_MOTION_BACKLIGHT, s_dnd_motion_backlight),
     PREF(PREF_KEY_DND_TOUCH_BACKLIGHT, s_dnd_touch_backlight),
     PREF(PREF_KEY_DND_NOTIFICATION_BACKLIGHT, s_dnd_notification_backlight),
     PREF(PREF_KEY_DND_AUTO_DISMISS, s_dnd_auto_dismiss),
+    PREF(PREF_KEY_DND_MUTE_SPEAKER, s_dnd_mute_speaker),
   };
 #undef PREF
 
