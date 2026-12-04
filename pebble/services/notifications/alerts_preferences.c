@@ -984,17 +984,17 @@ int alerts_preferences_get_current(const char *key, void *value_out, size_t max_
 
   int size = 0;
   pbl_mutex_lock(&s_mutex, PBL_FOREVER);
-  for (size_t i = 0; i < ARRAY_LENGTH(prefs); i++) {
+  for (size_t i = 0; i < PBL_ARRAY_SIZE(prefs); i++) {
     if (strcmp(key, prefs[i].key) == 0) {
       size = prefs[i].size;
-      memcpy(value_out, prefs[i].value, MIN(max_len, prefs[i].size));
+      memcpy(value_out, prefs[i].value, PBL_MIN(max_len, prefs[i].size));
       break;
     }
   }
   for (unsigned int i = 0; size == 0 && i < DND_NUM_SCHEDULE_SLOTS; i++) {
     if (strcmp(key, s_dnd_schedule_slot_keys[i]) == 0) {
       size = sizeof(s_dnd_schedule_slots[i]);
-      memcpy(value_out, &s_dnd_schedule_slots[i], MIN(max_len, sizeof(s_dnd_schedule_slots[i])));
+      memcpy(value_out, &s_dnd_schedule_slots[i], PBL_MIN(max_len, sizeof(s_dnd_schedule_slots[i])));
     }
   }
   pbl_mutex_unlock(&s_mutex);

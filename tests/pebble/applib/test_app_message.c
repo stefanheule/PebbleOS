@@ -802,7 +802,7 @@ void test_app_message__phone_prefs_keys_from_graphite(void) {
   prv_set_remote_app_uuid(s_graphite_uuid);
   const uint32_t keys[] = {APP_MESSAGE_KEY_QUICK_LAUNCH_FIRST, APP_MESSAGE_KEY_SETTING_FIRST,
                            APP_MESSAGE_KEY_SETTING_LAST, APP_MESSAGE_KEY_SETTINGS_REQUEST};
-  for (size_t i = 0; i < ARRAY_LENGTH(keys); i++) {
+  for (size_t i = 0; i < PBL_ARRAY_SIZE(keys); i++) {
     s_phone_prefs_call_count = 0;
     s_ack_received_for_id_1 = false;
     const uint32_t dict_length = prv_receive_phone_prefs_message(keys[i]);
@@ -843,13 +843,13 @@ void test_app_message__outbox_skips_kernel_transaction_ids(void) {
   prv_set_remote_receive_handler(prv_record_transaction_id_callback);
   s_app_message_ctx.outbox.transaction_id = APP_MESSAGE_KERNEL_TRANSACTION_ID_FIRST - 2;
   const uint8_t expected[] = {APP_MESSAGE_KERNEL_TRANSACTION_ID_FIRST - 1, 0, 1};
-  for (size_t i = 0; i < ARRAY_LENGTH(expected); i++) {
+  for (size_t i = 0; i < PBL_ARRAY_SIZE(expected); i++) {
     prv_send_test_data();
     prv_call_outbox_sent(AppOutboxStatusSuccess);
     prv_process_sent_data();
     cl_assert_equal_i(s_last_sent_transaction_id, expected[i]);
   }
-  cl_assert_equal_i(s_out_sent_call_count, ARRAY_LENGTH(expected));
+  cl_assert_equal_i(s_out_sent_call_count, PBL_ARRAY_SIZE(expected));
 }
 
 void test_app_message__kernel_transaction_ack_does_not_reach_outbox(void) {

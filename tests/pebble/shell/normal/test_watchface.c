@@ -4,7 +4,7 @@
 #include <clar.h>
 #include <stdlib.h>
 
-#include <pbl/services/compositor/default/compositor_peek_transitions.h>
+#include <pebble/services/compositor/default/compositor_peek_transitions.h>
 #include <pbl/util/size.h>
 
 #include <applib/ui/click_internal.h>
@@ -61,7 +61,7 @@ void app_manager_put_launch_app_event(const AppLaunchEventConfig *config) {
 static int s_put_count;
 static PebbleEvent s_put_events[4];
 void event_put(PebbleEvent *event) {
-  if (s_put_count < (int)ARRAY_LENGTH(s_put_events)) {
+  if (s_put_count < (int)PBL_ARRAY_SIZE(s_put_events)) {
     s_put_events[s_put_count] = *event;
   }
   s_put_count++;
@@ -364,7 +364,7 @@ void test_watchface__pushed_window_gets_every_button(void) {
   s_top_window = &s_menu_window;
   s_window_count = 2;
   const ButtonId buttons[] = {BUTTON_ID_UP, BUTTON_ID_SELECT, BUTTON_ID_DOWN};
-  for (unsigned i = 0; i < ARRAY_LENGTH(buttons); i++) {
+  for (unsigned i = 0; i < PBL_ARRAY_SIZE(buttons); i++) {
     cl_assert(prv_press(buttons[i]));
     cl_assert(prv_release(buttons[i]));
   }
