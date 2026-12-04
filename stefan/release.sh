@@ -85,6 +85,9 @@ dist="${repo}/build/dist"
 mkdir -p "${dist}"
 for slot in 0 1; do
   dir="build/release-slot${slot}"
+  # A release configures from scratch: a cache from an older release can name a
+  # toolchain the new SDK no longer has (v4.48.0 renamed arm-none-eabi).
+  rm -rf "${dir}"
   pbl configure -b "${dir}" --board "${board}" -DCONFIG_FIRMWARE_SLOT="${slot}" -DCONFIG_RELEASE=y >/dev/null
   pbl build -b "${dir}" >/dev/null
   pbl bundle -b "${dir}" >/dev/null
